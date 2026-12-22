@@ -176,7 +176,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .lane label i{font-size:23px;color:var(--p2)}
 .lane .s{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
 .lane .h{grid-column:1/-1;display:flex;gap:5px}
-.lane .h i{height:22px;flex:0 0 calc((100% - 35px)/8);border-radius:6px;background:var(--bg3);border:1px solid var(--line2);transition:.25s}
+.lane .h i{height:22px;flex:0 0 calc((100% - 75px)/16);border-radius:6px;background:var(--bg3);border:1px solid var(--line2);transition:.25s}
 .lane .h i.f{background:var(--p);border-color:var(--p)}
 .lane.full .s{color:var(--green)}
 .lane.none .s{color:var(--red)}
@@ -237,7 +237,7 @@ footer img{height:20px}
 <header class="hero"><div class="wrap">
   <div>
     <h1>Gataca's next phase needs <em>32 hours a month.</em></h1>
-    <p class="sub">16 hours kept the store moving. Four big jobs now land together.</p>
+    <p class="sub">Today's 16 hours go into watching how shoppers behave. Four new jobs need 16 more.</p>
     <div class="four">
       <div><i class="ph ph-shopping-cart-simple"></i>Checkout cleanup</div>
       <div><i class="ph ph-browser"></i>New website launch</div>
@@ -335,17 +335,17 @@ footer img{height:20px}
   </div>
   <p class="note">Our planning estimate for one month. We agree the exact split with you at the start of each month.</p>
   <div class="months">
-    <h3>At 16 hours, the same work takes twice as long.</h3>
+    <h3>At 16 hours, the new work never starts.</h3>
     <div>
       <div class="mhd"><span>Month 1</span><span>Month 2</span><span>Month 3</span></div>
-      <div class="mrow"><b>16 h</b><div class="m"><div>Half of plan&nbsp;1</div><div class="d">Plan 1 done</div><div>Half of plan&nbsp;2</div></div></div>
-      <div class="mrow"><b>32 h</b><div class="m"><div class="d">Plan 1 done</div><div class="d">Plan 2 done</div><div class="d">Plan 3 done</div></div></div>
+      <div class="mrow"><b>16 h</b><div class="m"><div>Watching only</div><div>Watching only</div><div>Watching only</div></div></div>
+      <div class="mrow"><b>32 h</b><div class="m"><div class="d">Watching + new work</div><div class="d">Watching + new work</div><div class="d">Watching + new work</div></div></div>
     </div>
   </div>
 </div></section>
 
 <section><div class="wrap"><div class="cta">
-  <div><h2>Move to 30 to 33 hours a month.</h2><p class="sub">Enough to fix checkout, launch the new site and learn how your shoppers behave.</p></div>
+  <div><h2>Move to 30 to 33 hours a month.</h2><p class="sub">Enough to keep watching your shoppers, fix checkout and launch the new site.</p></div>
   <ol><li>Approve the new monthly hours</li><li>Pick the pages you want first</li><li>Connect us with your GoKwik contact</li></ol>
 </div></div></section>
 
@@ -407,12 +407,12 @@ $$('#pdp button').forEach(e=>e.onclick=()=>{part(+e.dataset.k);if(innerWidth<110
 $('#pick').onchange=()=>{const n=$$('#pick input:checked').length;$('#pc').textContent=n?`${n} page type${n>1?'s':''} picked. Each page needs:`:'Every page needs all five:'};
 
 /* planner: hours fill top to bottom */
-const L=[['Checkout and cart fixes','shopping-cart-simple',7],['Tracking the new website','crosshair',4],['Watching how shoppers behave','eye',3],['Testing new against old','flask',8],['Reports','chart-bar',3],['New pages','files',7]];
+const L=[['Watching how shoppers behave','eye',16],['Checkout and cart fixes','shopping-cart-simple',5],['Tracking the new website','crosshair',2],['Testing new against old','flask',4],['Reports','chart-bar',2],['New pages','files',3]];
 $('#lanes').innerHTML=L.map(l=>`<div class="lane"><label><i class="ph ph-${l[1]}"></i>${l[0]}</label><span class="s"></span><div class="h">${'<i></i>'.repeat(l[2])}</div></div>`).join('');
 function hrs(h){let left=h;const miss=[];$('#hn').textContent=h;$('#rg').value=h;$('#rg').style.setProperty('--v',(h-16)/16*100+'%');
  $$('.lane').forEach((e,k)=>{const n=L[k][2],g=Math.min(n,left);left-=g;e.querySelectorAll('.h i').forEach((c,j)=>c.classList.toggle('f',j<g));
   e.classList.toggle('full',g===n);e.classList.toggle('none',!g);e.querySelector('.s').textContent=g===n?`${n} hours, covered`:g?`${g} of ${n} hours`:`${n} hours, waits`;if(g<n)miss.push(L[k][0].toLowerCase())});
- $('#hp').textContent=!miss.length?'Everything fits in the same month.':'Still short: '+(miss.length>1?miss.slice(0,-1).join(', ')+' and '+miss.at(-1):miss[0])+'.'}
+ $('#hp').textContent=miss.length===L.length-1?'Only watching how shoppers behave fits. Everything else waits.':!miss.length?'Everything fits in the same month.':'Still short: '+(miss.length>1?miss.slice(0,-1).join(', ')+' and '+miss.at(-1):miss[0])+'.'}
 $('#rg').oninput=e=>hrs(+e.target.value);$$('.ends button').forEach(b=>b.onclick=()=>hrs(+b.dataset.h));hrs(16);
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
