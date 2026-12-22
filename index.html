@@ -51,7 +51,7 @@ nav img{height:26px}
 .hours b{display:block;font-size:clamp(46px,4.4vw,80px);line-height:1;letter-spacing:-.05em;font-weight:600}
 .hours .top div:last-child b{background:var(--gtext);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hours span{color:var(--muted);font-size:15px}
-.cells{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:24px}
+.cells{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin-top:24px}
 .cells i{aspect-ratio:1;border-radius:10px;background:rgba(244,243,248,.8)}
 .cells i.n{background:var(--gbtn);animation:cell .5s var(--ease) both;animation-delay:calc(.5s + var(--k)*45ms)}
 @keyframes cell{from{opacity:.12;transform:scale(.8)}to{opacity:1;transform:none}}
@@ -236,8 +236,8 @@ footer img{height:20px}
 
 <header class="hero"><div class="wrap">
   <div>
-    <h1>Gataca's next phase needs <em>32 hours a month.</em></h1>
-    <p class="sub">Today's 16 hours go into watching how shoppers behave. Four new jobs need 16 more.</p>
+    <h1>Gataca's next phase needs <em>30 hours a month.</em></h1>
+    <p class="sub">Today's 16 hours go into watching how shoppers behave. Four new jobs need 14 more.</p>
     <div class="four">
       <div><i class="ph ph-shopping-cart-simple"></i>Checkout cleanup</div>
       <div><i class="ph ph-browser"></i>New website launch</div>
@@ -246,7 +246,7 @@ footer img{height:20px}
     </div>
   </div>
   <div class="hours">
-    <div class="top"><div><b>16</b><span>hours today</span></div><div><b>32</b><span>hours needed</span></div></div>
+    <div class="top"><div><b>16</b><span>hours today</span></div><div><b>30</b><span>hours needed</span></div></div>
     <div class="cells" id="cells" aria-hidden="true"></div>
     <div class="key"><span><b></b>Covered now</span><span><b class="n"></b>Missing each month</span></div>
   </div>
@@ -328,8 +328,8 @@ footer img{height:20px}
     <div class="ctl">
       <div class="num"><span id="hn">16</span><small>hours a month</small></div>
       <p id="hp" aria-live="polite"></p>
-      <input type="range" id="rg" min="16" max="32" value="16" aria-label="Hours a month">
-      <div class="ends"><button data-h="16">Today: 16</button><button data-h="32">Needed: 32</button></div>
+      <input type="range" id="rg" min="16" max="30" value="16" aria-label="Hours a month">
+      <div class="ends"><button data-h="16">Today: 16</button><button data-h="30">Needed: 30</button></div>
     </div>
     <div id="lanes"></div>
   </div>
@@ -339,13 +339,13 @@ footer img{height:20px}
     <div>
       <div class="mhd"><span>Month 1</span><span>Month 2</span><span>Month 3</span></div>
       <div class="mrow"><b>16 h</b><div class="m"><div>Watching only</div><div>Watching only</div><div>Watching only</div></div></div>
-      <div class="mrow"><b>32 h</b><div class="m"><div class="d">Watching + new work</div><div class="d">Watching + new work</div><div class="d">Watching + new work</div></div></div>
+      <div class="mrow"><b>30 h</b><div class="m"><div class="d">Watching + new work</div><div class="d">Watching + new work</div><div class="d">Watching + new work</div></div></div>
     </div>
   </div>
 </div></section>
 
 <section><div class="wrap"><div class="cta">
-  <div><h2>Move to 30 to 33 hours a month.</h2><p class="sub">Enough to keep watching your shoppers, fix checkout and launch the new site.</p></div>
+  <div><h2>Move to 30 hours a month.</h2><p class="sub">Enough to keep watching your shoppers, fix checkout and launch the new site.</p></div>
   <ol><li>Approve the new monthly hours</li><li>Pick the pages you want first</li><li>Connect us with your GoKwik contact</li></ol>
 </div></div></section>
 
@@ -353,7 +353,7 @@ footer img{height:20px}
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-$('#cells').innerHTML=Array.from({length:32},(_,k)=>`<i class="${k>15?'n':''}" style="--k:${k-16}"></i>`).join('');
+$('#cells').innerHTML=Array.from({length:30},(_,k)=>`<i class="${k>15?'n':''}" style="--k:${k-16}"></i>`).join('');
 
 /* checkout screens */
 const B='<img src="assets/berberine.jpg" alt="">',V='<img src="assets/vitamin-c.png" alt="">';
@@ -407,9 +407,9 @@ $$('#pdp button').forEach(e=>e.onclick=()=>{part(+e.dataset.k);if(innerWidth<110
 $('#pick').onchange=()=>{const n=$$('#pick input:checked').length;$('#pc').textContent=n?`${n} page type${n>1?'s':''} picked. Each page needs:`:'Every page needs all five:'};
 
 /* planner: hours fill top to bottom */
-const L=[['Watching how shoppers behave','eye',16],['Checkout and cart fixes','shopping-cart-simple',5],['Tracking the new website','crosshair',2],['Testing new against old','flask',4],['Reports','chart-bar',2],['New pages','files',3]];
+const L=[['Watching how shoppers behave','eye',16],['Checkout and cart fixes','shopping-cart-simple',4],['Tracking the new website','crosshair',2],['Testing new against old','flask',4],['Reports','chart-bar',1],['New pages','files',3]];
 $('#lanes').innerHTML=L.map(l=>`<div class="lane"><label><i class="ph ph-${l[1]}"></i>${l[0]}</label><span class="s"></span><div class="h">${'<i></i>'.repeat(l[2])}</div></div>`).join('');
-function hrs(h){let left=h;const miss=[];$('#hn').textContent=h;$('#rg').value=h;$('#rg').style.setProperty('--v',(h-16)/16*100+'%');
+function hrs(h){let left=h;const miss=[];$('#hn').textContent=h;$('#rg').value=h;$('#rg').style.setProperty('--v',(h-16)/14*100+'%');
  $$('.lane').forEach((e,k)=>{const n=L[k][2],g=Math.min(n,left);left-=g;e.querySelectorAll('.h i').forEach((c,j)=>c.classList.toggle('f',j<g));
   e.classList.toggle('full',g===n);e.classList.toggle('none',!g);e.querySelector('.s').textContent=g===n?`${n} hours, covered`:g?`${g} of ${n} hours`:`${n} hours, waits`;if(g<n)miss.push(L[k][0].toLowerCase())});
  $('#hp').textContent=miss.length===L.length-1?'Only watching how shoppers behave fits. Everything else waits.':!miss.length?'Everything fits in the same month.':'Still short: '+(miss.length>1?miss.slice(0,-1).join(', ')+' and '+miss.at(-1):miss[0])+'.'}
