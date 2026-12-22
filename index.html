@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
+<title>Gataca: the next phase | Troopod</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+:root{
+  --bg:#0A0A0C;--bg1:#0E0E12;--bg2:#131318;--bg3:#1A1A21;--bg4:#22222B;--panel:#14121C;--pink:#18122E;
+  --p:#8B6BF7;--p2:#A68EFA;--p3:#CBBEFD;--glow:rgba(139,107,247,.35);
+  --text:#F4F3F8;--text2:#CFCCD9;--muted:#A09DAD;--dim:#8A8797;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--lilac:rgba(166,142,250,.32);
+  --green:#4CC38A;--red:#EF6B57;
+  --gtext:linear-gradient(100deg,#CBBEFD,#8B6BF7 60%,#A68EFA);
+  --gbtn:linear-gradient(180deg,#8467EE,#6A47E6);
+  --gline:linear-gradient(90deg,rgba(106,75,230,0),#6A4BE6 22%,#CBBEFD 50%,#6A4BE6 78%,rgba(106,75,230,0));
+  --ease:cubic-bezier(.22,.8,.24,1);--mono:"Geist Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--bg)}
+body{font-family:Geist,system-ui,-apple-system,sans-serif;color:var(--text);background:var(--bg);line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--p3);outline-offset:3px}
+.wrap{max-width:1760px;margin:0 auto;padding:0 22px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--p2)}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.05;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(32px,3.6vw,64px);margin-top:12px}
+.sub{color:var(--muted);font-size:clamp(16px,1.1vw,20px);margin-top:16px;max-width:860px;text-wrap:balance}
+section{padding:76px 0;border-top:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:30;background:rgba(11,11,13,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav img{height:26px}
+.pill{font-size:13px;color:var(--text2);border:1px solid var(--line2);border-radius:999px;padding:7px 14px}
+
+/* hero */
+.hero{padding:56px 0 64px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-260px -300px auto 30%;height:900px;background:radial-gradient(ellipse at center,rgba(139,107,247,.3),rgba(139,107,247,0) 62%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:44px;width:100%}
+.hero h1{font-size:clamp(42px,5.6vw,108px);margin-top:18px}
+.hero h1 em{font-style:normal;background:var(--gtext);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hours{background:linear-gradient(180deg,var(--bg2),var(--bg1));border:1px solid var(--line2);border-radius:28px;padding:24px}
+.hours .top{display:flex;justify-content:space-between;gap:16px}
+.hours .top div:last-child{text-align:right}
+.hours b{display:block;font-size:clamp(46px,4.4vw,80px);line-height:1;letter-spacing:-.05em;font-weight:600}
+.hours .top div:last-child b{background:var(--gtext);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hours span{color:var(--muted);font-size:15px}
+.cells{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:24px}
+.cells i{aspect-ratio:1;border-radius:10px;background:rgba(244,243,248,.8)}
+.cells i.n{background:var(--gbtn);animation:cell .5s var(--ease) both;animation-delay:calc(.5s + var(--k)*45ms)}
+@keyframes cell{from{opacity:.12;transform:scale(.8)}to{opacity:1;transform:none}}
+.key{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--text2)}
+.key b{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px;background:rgba(244,243,248,.8);font-size:0}
+.key b.n{background:var(--p)}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:32px}
+.four div{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line2);padding:16px 0;font-weight:500;font-size:clamp(15px,1.1vw,20px)}
+.four i{font-size:24px;color:var(--p2)}
+
+/* barriers */
+.bar-grid{display:grid;gap:22px;margin-top:36px}
+.list{display:grid;gap:8px;align-content:start}
+.list button{display:flex;gap:14px;align-items:center;text-align:left;padding:15px 18px;border-radius:16px;border:1px solid var(--line);background:var(--bg2);font-weight:500;font-size:clamp(15px,1.05vw,19px);color:var(--text2);transition:.2s}
+.list button i{font-size:22px;color:var(--dim)}
+.list button:hover{border-color:var(--lilac)}
+.list button.on{background:var(--pink);border-color:var(--p);color:var(--text)}
+.list button.on i{color:var(--p3)}
+.stage{background:var(--panel);border:1px solid var(--lilac);border-radius:28px;padding:22px;display:grid;gap:26px;align-items:center;
+  background-image:radial-gradient(1px 1px at 1px 1px,rgba(255,255,255,.06) 1px,transparent 0);background-size:22px 22px}
+.say h3{font-size:clamp(26px,2.3vw,42px)}
+.say p{color:var(--muted);font-size:clamp(16px,1.1vw,20px);margin-top:14px}
+.say .fix{margin-top:20px;border-top:1px solid var(--line2);padding-top:18px;color:var(--text);font-weight:500}
+.say .fix span{display:block;color:var(--green);font-size:14px;margin-bottom:4px}
+.toggle{display:inline-flex;background:var(--bg2);border:1px solid var(--line2);border-radius:999px;padding:4px;margin-bottom:22px}
+.toggle button{padding:10px 20px;border-radius:999px;font-weight:500;font-size:15px;color:var(--muted)}
+.toggle button.on{background:var(--gbtn);color:#fff}
+.note{color:var(--dim);font-size:clamp(14px,.9vw,16px);margin-top:16px}
+
+/* checkout screen */
+.scr{width:100%;max-width:400px;margin:0 auto;height:520px;background:#F6F6F7;color:#141416;border-radius:28px;border:7px solid #2A2833;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.scr .hd{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E6E6EA}
+.scr .hd b{letter-spacing:.06em;font-size:17px;font-weight:500}
+.scr .hd span{font-weight:600;font-size:16px}
+.scr .bd{padding:14px;display:grid;gap:10px;align-content:start;flex:1;overflow:hidden}
+.c{background:#fff;border:1px solid #E6E6EA;border-radius:14px;padding:13px;font-size:14px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.r+.r{margin-top:8px}
+.c small,.lab{color:#66656E;font-size:13px}
+.lab{padding:4px 2px 0}
+.c b{font-weight:600}
+.pr{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center}
+.pr img{width:62px;height:62px;object-fit:cover;border-radius:10px;border:1px solid #EEE}
+.btn{background:#141416;color:#fff;border-radius:10px;padding:11px 14px;font-weight:600;font-size:14px;text-align:center}
+.btn.o{background:#fff;color:#141416;border:1px solid #141416;padding:7px 12px;font-size:13px}
+.qty{display:flex;border:1px solid #141416;border-radius:999px;font-weight:600}
+.qty span{padding:4px 11px}
+.bad{outline:3px solid #E5533D;outline-offset:2px}
+.ok{outline:3px solid #22A06B;outline-offset:2px}
+.tot{font-size:19px;font-weight:600}
+.big{font-size:34px;font-weight:600;letter-spacing:-.03em}
+.fade{opacity:.45}
+.sk{height:9px;border-radius:5px;background:#E2E2E7}
+.meter{height:9px;border-radius:9px;background:#E2E2E7;overflow:hidden;margin-top:9px}
+.meter em{display:block;height:100%;background:#22A06B}
+.scr .bd>*{animation:pop .35s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* loss */
+.loss{display:grid;gap:36px}
+.lrow{display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:end;padding:16px 0}
+.lrow span{font-size:clamp(16px,1.2vw,22px);color:var(--text2)}
+.lrow b{font-size:clamp(26px,2.4vw,44px);letter-spacing:-.03em;line-height:1;font-weight:600}
+.lrow .t{grid-column:1/-1;height:16px;border-radius:8px;background:var(--bg3);overflow:hidden;margin-top:8px}
+.lrow .t em{display:block;height:100%;width:0;border-radius:8px;background:#6F6C7C;transition:width 1s var(--ease)}
+.in .t em{width:var(--w)}
+.lrow.hot .t em{background:var(--red)}
+.lrow.hot b{color:var(--red)}
+
+/* site */
+.site{display:grid;gap:14px;margin-top:36px}
+.site div{border:1px solid var(--line);background:var(--bg2);border-radius:22px;padding:26px}
+.site i{font-size:30px;color:var(--p2)}
+.site h3{font-size:clamp(20px,1.5vw,27px);margin-top:18px;letter-spacing:-.02em;line-height:1.15}
+.site p{color:var(--muted);margin-top:10px;font-size:16px}
+
+/* new site */
+.track{display:grid;gap:26px;margin-top:36px}
+.pdp{background:#fff;border-radius:26px;padding:16px;color:#141416;display:grid;gap:10px;max-width:560px;width:100%;margin:0 auto}
+.pdp button{border:2px solid #E8E6E3;border-radius:16px;padding:13px 16px;display:flex;align-items:center;gap:14px;font-weight:600;text-align:left;font-size:16px;transition:.2s;min-height:54px}
+.pdp button i{font-size:22px;color:#6A47E6}
+.pdp button:hover{border-color:#B9A8F8}
+.pdp button.on{border-color:#6A47E6;background:#F3F0FF}
+.pdp .im{padding:0 16px 0 0;overflow:hidden}
+.pdp .im img{width:96px;height:96px;object-fit:cover}
+.ask{background:var(--bg2);border:1px solid var(--line2);border-radius:26px;padding:26px}
+.ask h3{font-size:clamp(26px,2.2vw,42px)}
+.ask ul{list-style:none;margin-top:22px}
+.ask li{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line);font-size:clamp(16px,1.1vw,20px);color:var(--text2)}
+.ask li i{color:var(--p2);font-size:22px}
+.loop{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.loop div{background:var(--bg3);border-radius:16px;padding:16px;font-weight:500}
+.loop small{display:block;color:var(--muted);font-weight:400;font-size:14px;margin-top:3px}
+.loop i{font-size:22px;color:var(--p3);display:block;margin-bottom:8px}
+
+/* pages */
+.pick{display:grid;gap:12px;margin-top:36px}
+.pick label{display:flex;gap:16px;align-items:center;border:1px solid var(--line2);border-radius:20px;padding:20px;cursor:pointer;background:var(--bg2);transition:.2s;font-weight:500;font-size:clamp(17px,1.2vw,22px)}
+.pick small{display:block;color:var(--muted);font-weight:400;font-size:15px;margin-top:2px}
+.pick input{appearance:none;width:26px;height:26px;flex:none;border:2px solid var(--dim);border-radius:8px;display:grid;place-items:center}
+.pick input:checked{background:var(--p);border-color:var(--p)}
+.pick input:checked::after{content:"\e182";font-family:Phosphor-Bold;font-size:16px;color:#fff}
+.pick label:has(:checked){border-color:var(--p);background:var(--pink)}
+.steps5{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;color:var(--text2);font-size:clamp(16px,1.1vw,20px);align-items:center}
+.steps5 i{color:var(--p2);font-size:22px;margin-right:8px;vertical-align:-4px}
+
+/* planner */
+.plan{display:grid;gap:26px;margin-top:36px}
+.ctl{background:var(--panel);border:1px solid var(--lilac);border-radius:28px;padding:26px;align-content:center;display:grid}
+.ctl .num{font-size:clamp(76px,7.4vw,140px);line-height:.95;letter-spacing:-.06em;font-weight:600}
+.ctl .num small{font-size:.24em;letter-spacing:-.01em;color:var(--muted);font-weight:500;margin-left:10px}
+.ctl p{font-size:clamp(18px,1.3vw,24px);margin-top:16px;color:var(--text2);min-height:3em}
+input[type=range]{appearance:none;width:100%;height:10px;border-radius:10px;margin:28px 0 24px;background:linear-gradient(90deg,var(--p) var(--v,0%),var(--bg4) var(--v,0%));cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:34px;height:34px;border-radius:50%;background:#fff;border:8px solid var(--p)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:8px solid var(--p)}
+.ends{display:flex;justify-content:space-between;gap:10px}
+.ends button{border:1px solid var(--line2);border-radius:999px;padding:11px 18px;font-weight:500;font-size:15px;color:var(--text2)}
+.ends button:hover{border-color:var(--p)}
+.lane{display:grid;grid-template-columns:1fr auto;gap:10px 16px;padding:15px 0;border-top:1px solid var(--line);align-items:center}
+.lane:first-child{border-top:0}
+.lane label{font-weight:500;font-size:clamp(16px,1.15vw,21px);display:flex;gap:12px;align-items:center}
+.lane label i{font-size:23px;color:var(--p2)}
+.lane .s{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lane .h{grid-column:1/-1;display:flex;gap:5px}
+.lane .h i{height:22px;flex:0 0 calc((100% - 35px)/8);border-radius:6px;background:var(--bg3);border:1px solid var(--line2);transition:.25s}
+.lane .h i.f{background:var(--p);border-color:var(--p)}
+.lane.full .s{color:var(--green)}
+.lane.none .s{color:var(--red)}
+.months{display:grid;gap:26px;margin-top:56px;border-top:1px solid var(--line2);padding-top:40px}
+.months h3{font-size:clamp(26px,2.4vw,44px)}
+.mrow{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;margin-top:16px}
+.mrow>b{font-size:22px;font-weight:600}
+.mrow .m{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mrow .m div{height:54px;border-radius:12px;display:grid;place-items:center;font-weight:500;font-size:clamp(13px,1vw,17px);text-align:center;background:var(--bg3);color:var(--text2);line-height:1.15}
+.mrow .m div.d{background:var(--gbtn);color:#fff}
+.mhd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-left:78px;color:var(--dim);font-size:14px;text-align:center}
+
+/* cta */
+.cta{background:radial-gradient(ellipse at 50% 0%,rgba(139,107,247,.4),rgba(139,107,247,0) 70%),var(--panel);border:1px solid var(--lilac);border-radius:32px;padding:44px 22px;display:grid;gap:34px}
+.cta h2{margin:0}
+.cta ol{list-style:none;counter-reset:n}
+.cta li{counter-increment:n;display:flex;gap:18px;padding:16px 0;border-top:1px solid var(--line2);font-size:clamp(17px,1.25vw,23px);font-weight:500}
+.cta li::before{content:counter(n);color:var(--p3);width:20px;flex:none}
+footer{padding:32px 0 48px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px}
+footer img{height:20px}
+
+@media (min-width:760px){
+  .site{grid-template-columns:1fr 1fr}
+  .pick{grid-template-columns:1fr 1fr}
+  .stage{grid-template-columns:minmax(300px,400px) 1fr;padding:32px;gap:40px}
+}
+@media (min-width:1100px){
+  .wrap{padding:0 48px}
+  section{padding:clamp(92px,7vw,132px) 0}
+  nav .wrap{height:68px}
+  .hero{min-height:calc(100svh - 68px);display:flex;align-items:center;padding:48px 0}
+  .hero .wrap{grid-template-columns:1.2fr .8fr;gap:80px;align-items:center}
+  .hours{padding:36px}
+  .bar-grid{grid-template-columns:minmax(330px,.62fr) 1.38fr}
+  .stage{padding:40px 56px;gap:64px}
+  .loss{grid-template-columns:.85fr 1.15fr;gap:90px;align-items:center}
+  .site{grid-template-columns:repeat(3,1fr)}
+  .site div{padding:30px}
+  .track{grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+  .ask{padding:44px}
+  .pdp{margin:0;max-width:none}
+  .site p,.pick small{font-size:17px}
+  .loop{grid-template-columns:repeat(4,1fr)}
+  .pick{grid-template-columns:repeat(3,1fr)}
+  .plan{grid-template-columns:.85fr 1.15fr;gap:64px}
+  .ctl{padding:48px}
+  .months{grid-template-columns:.7fr 1.3fr;gap:64px;align-items:center}
+  .cta{grid-template-columns:1fr 1fr;gap:80px;padding:72px 80px;align-items:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><img src="data:image/png;base64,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" alt="Troopod"><span class="pill">Gataca · Next phase</span></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>Gataca's next phase needs <em>32 hours a month.</em></h1>
+    <p class="sub">16 hours kept the store moving. Four big jobs now land together.</p>
+    <div class="four">
+      <div><i class="ph ph-shopping-cart-simple"></i>Checkout cleanup</div>
+      <div><i class="ph ph-browser"></i>New website launch</div>
+      <div><i class="ph ph-flask"></i>Testing and reports</div>
+      <div><i class="ph ph-files"></i>New pages</div>
+    </div>
+  </div>
+  <div class="hours">
+    <div class="top"><div><b>16</b><span>hours today</span></div><div><b>32</b><span>hours needed</span></div></div>
+    <div class="cells" id="cells" aria-hidden="true"></div>
+    <div class="key"><span><b></b>Covered now</span><span><b class="n"></b>Missing each month</span></div>
+  </div>
+</div></header>
+
+<section id="checkout"><div class="wrap">
+  <span class="eyebrow">GoKwik checkout</span>
+  <h2>7 things slow shoppers down at checkout.</h2>
+  <p class="sub">Checked on your live store on 22 December. Tap any one.</p>
+  <div class="bar-grid">
+    <div class="list" id="list"></div>
+    <div class="stage">
+      <div class="scr" id="scr"></div>
+      <div class="say">
+        <div class="toggle"><button class="on" data-m="0">Today</button><button data-m="1">Fixed</button></div>
+        <h3 id="bt"></h3><p id="bp"></p><p class="fix"><span>What we would do</span><b id="bf" style="font-weight:500"></b></p>
+      </div>
+    </div>
+  </div>
+  <p class="note">Seen on your normal product pages, not the bundle page. Screens are redrawn from gataca.in. Some fixes depend on what GoKwik allows, so we confirm that first.</p>
+</div></section>
+
+<section><div class="wrap loss">
+  <div>
+    <h2>579 shoppers left inside checkout in 30 days.</h2>
+    <p class="sub">More than half reached the payment page and never picked a way to pay.</p>
+    <p class="note">GoKwik dashboard, 4 August to 2 September 2026. 1,406 checkouts started, 827 completed.</p>
+  </div>
+  <div class="obs">
+    <div class="lrow"><span>Left before adding an address</span><b>206</b><div class="t"><em style="--w:62.6%"></em></div></div>
+    <div class="lrow hot"><span>Saw payment, picked nothing</span><b>329</b><div class="t"><em style="--w:100%"></em></div></div>
+    <div class="lrow"><span>Picked a method, did not finish</span><b>44</b><div class="t"><em style="--w:13.4%"></em></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>The cart needs work too.</h2>
+  <div class="site">
+    <div><i class="ph ph-hand-palm"></i><h3>A pop-up blocks the cart</h3><p>On 8 of 9 products, you must answer "Pack of 1 or Pack of 2?" before you see the cart.</p></div>
+    <div><i class="ph ph-eye-slash"></i><h3>The ₹110 fee is hidden</h3><p>The cart total leaves it out on orders below ₹1,500. Iron ships free.</p></div>
+    <div><i class="ph ph-plus-circle"></i><h3>Suggestions have no Add button</h3><p>"You may also like" shows a product, with no button to add it.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">New website</span>
+  <h2>New product pages bring new questions.</h2>
+  <p class="sub">Each new part can help sales or hurt them. Tap a part to see what we have to watch.</p>
+  <div class="track">
+    <div class="pdp" id="pdp"></div>
+    <div class="ask">
+      <h3 id="q"></h3><ul id="ql"></ul>
+      <div class="loop">
+        <div><i class="ph ph-crosshair"></i>Track<small>Every tap, by part</small></div>
+        <div><i class="ph ph-flask"></i>Test<small>New against old</small></div>
+        <div><i class="ph ph-chart-bar"></i>Report<small>Better or worse</small></div>
+        <div><i class="ph ph-arrows-clockwise"></i>Act<small>Keep it or undo it</small></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">After December</span>
+  <h2>Which pages come next?</h2>
+  <p class="sub">Tick the ones you want in the coming months. These are ideas, not a fixed list.</p>
+  <div class="pick" id="pick">
+    <label><input type="checkbox"><span>New product pages<small>For each new launch</small></span></label>
+    <label><input type="checkbox"><span>Bundle pages<small>Pair products in one offer</small></span></label>
+    <label><input type="checkbox"><span>Health goal pages<small>Metabolism, energy, immunity</small></span></label>
+    <label><input type="checkbox"><span>Ad landing pages<small>One page for one ad</small></span></label>
+    <label><input type="checkbox"><span>Ingredient guides<small>Explain the science simply</small></span></label>
+    <label><input type="checkbox"><span>Product finder quiz<small>Help people choose</small></span></label>
+  </div>
+  <div class="steps5"><span id="pc">Every page needs all five:</span><span><i class="ph ph-text-aa"></i>Words</span><span><i class="ph ph-paint-brush"></i>Design</span><span><i class="ph ph-code"></i>Build</span><span><i class="ph ph-crosshair"></i>Tracking</span><span><i class="ph ph-flask"></i>Testing</span></div>
+</div></section>
+
+<section id="plan"><div class="wrap">
+  <span class="eyebrow">The hours</span>
+  <h2>Drag to see what fits in a month.</h2>
+  <div class="plan">
+    <div class="ctl">
+      <div class="num"><span id="hn">16</span><small>hours a month</small></div>
+      <p id="hp" aria-live="polite"></p>
+      <input type="range" id="rg" min="16" max="32" value="16" aria-label="Hours a month">
+      <div class="ends"><button data-h="16">Today: 16</button><button data-h="32">Needed: 32</button></div>
+    </div>
+    <div id="lanes"></div>
+  </div>
+  <p class="note">Our planning estimate for one month. We agree the exact split with you at the start of each month.</p>
+  <div class="months">
+    <h3>At 16 hours, the same work takes twice as long.</h3>
+    <div>
+      <div class="mhd"><span>Month 1</span><span>Month 2</span><span>Month 3</span></div>
+      <div class="mrow"><b>16 h</b><div class="m"><div>Half of plan&nbsp;1</div><div class="d">Plan 1 done</div><div>Half of plan&nbsp;2</div></div></div>
+      <div class="mrow"><b>32 h</b><div class="m"><div class="d">Plan 1 done</div><div class="d">Plan 2 done</div><div class="d">Plan 3 done</div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+  <div><h2>Move to 30 to 33 hours a month.</h2><p class="sub">Enough to fix checkout, launch the new site and learn how your shoppers behave.</p></div>
+  <ol><li>Approve the new monthly hours</li><li>Pick the pages you want first</li><li>Connect us with your GoKwik contact</li></ol>
+</div></div></section>
+
+<footer><div class="wrap"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAABxCAMAAACUR+uFAAAAG1BMVEVMaXGPQPGOP/GPP/KPP/KOQPKOP/GPQO+OP/HVlr22AAAACHRSTlMAL+SawF15EGkS/M8AAAAJcEhZcwAACxMAAAsTAQCanBgAAAw5SURBVHic7V3ZtusgCK1z/v+L7+qUioBATJOeG3lsIyJsJ0S83SZdkEqOyxLT2WJMOomSXx7k3VkSTDqT3NP8dwSUUwWZdA69+v+d8kkiTPqJAWBZ/JmCTDqHUgWA5SQZJv0vAHAp5xBCzm4uJy4HAJdjtZxYfJibigsB4OFKaGli4CoAcKHu+zXNYeACACiBsf5jFJgOxr8LgOKcYh7PXO9/DwJzPfgnAfCe1YUzAkfM/e0gMFeDfxAAzqsMmEXzDyDgDq65iDgHAODXhRsEitz9BxDwxGDc2rBJAwCo+n/HgM1XOyPgzX1OICcAoLVsHLP/ln68cp/biOMBgGf2NGb/ZQlGsT7cJwAOB0B9QMieE1L29zGn+4jtEvYM2UbyivsEwOEAoBw7WbZ/zIWIM+Ih1KGa+wTA0QAgBgAULYTtH53gIDREmwDuEwBHAyDIk3hp7e8p88KlhD7gDKJrAuBgAHCLu7qHR6n7E7zVQ0AjgBkATgpGcCoXd6/04NZU52Pv1F92LIwAAK1G9uB2l8CaNmzYCrYAZJkXl3OGiiz5ufpkDqJLCtG/2ccYHitWPbkc1pAHH2NTN12gFdCtLLy1/jHpH6XXwlVZBAB2d7ca0OkP/MBQoRK4u7v01VDz+rD+pa4t7RuyUBIId3mrJHX6IiUgcrDIKHoVHZMel14x0AIAWNeTfVHlJnzJbfUFiN6FtxCprb89lnLKQyvNgXXhjzxZGyAB232RxEAlveY+j6Olf8GnBUA9avtmsZeptV1ffsBOIavsXXLth8+RCTUyqs8sJQiU/ok3bcFWwE7LJAh8TfpH0RYAcAfWjPZ3BDiTlx9ASJ40Fd7FiIDl6GOpoopYefJ0I0J5ygS1Xp0gQteG8olb2C59dC0AgHkLWu/ndgIQR6Bo2AeovMueYEsWdAau5Db2SSJ66KCXWsAgisBHzaikd5ul9wkM6HB8D8SOPwfb1i4b9gHK04WHrrys3/7U2xLTEuWJNzaB8qScZ0Do7yvSA/VAuRPrF9Qu65qRT/AFKU+X0Lfr3ghSsWiQaYvzWw1oOipjEaCWPo/Ea3wIyi0OItICAKmv+33RyRiV+n2tDZdlAAFOb8ZWF1YAkMo0SJ/3sP8C+vt7wObZCPbHy8+0AwCSUr+p59VS6jBuN6AZAEssA/anpNesXhoCCsuc4183AVCbl34JlbqzUr/ZHrOwpCENxkEAIO10Z1+5O5rg8yJQaGXIqLHvASKt2V8FKoas1e/R1+/bY0g7QOKdFC1KfGkvGrAjoPfMqgV2YrrjPer3mgNbW91PApj/8KMRkOyuC685aHEOHiG8foSHMEwrfMjp8xnuAz6szlvKPxaBMMT/qw+9EDEvoA8ynSak12GMS1EAICX9+ySnUJex4AhCBWysdXNXuepRuDYWiQDOE814HluePRzIONMI5CR/D8Zp6k0ALfuu85ESsKkfAr1lIEqP97euAx8PwnWoylsASL3hwbU9kuKx9argiwBAzpQgL5RR3FKhhaC9hUiJqdsBFQyqT4LsqmoRWJlsi/R3+3huvu74o2MM+U6BmZuYBu4MALwiaQ8tJZf9gz5qDpr1a2ZHOFXIDGIQx6T/fKQKx8JjyK3T4g2bigMBgPdQjcDckrVZeXpSBt7l2RjwI2w7tIiHho2CdNI3CIhG6VG37gFg07biKAAE8RO25kJ/F0T+lFY+Pdhrb8gmkoH2yM1ppO847LMBAFu2tgcBII7EozmSldf6sGEnWj/0av9HoBiopYcfBlL6Xu1ZDwCjX+JdeyZ9C7sCgLRPUOsAflmIxvY8mLAPrqYChxXd1haKAYBVtzz1JZReH7HRB4DJrcocOH8HACRXfWhxIT7Ni9qA9IEnOK68WRlAt3hXa5SxgVGF2mE8gO+Usx8tPDcfXwdAFHkI/gdCX1EW4U3QWMUOAAjAgqwinKJHPIBYQjFZAMThJcBr71kD/PYNAASxWwVDfRHxl9xXpLoNACDQFgxBNzjuEkBSkj5pPIGoHhkMH7dc3RhBmB0BYIpHRuZ2lnj2LEXOBosNslX60pfeVDlzFoA+DDcySvojRh0vzXkXjwOA6IEGHc6RJtGKS63Dg5mBOMNxTV0QItNmADTAQ4t5F+hVQVyPLJAqDgQAkEiqEGjMUT90iTKXBQCIARjDxdJIWIRnPQASr/na2qW+LLNedfExrIddtDXDYQCwqTC1FQagFYmo0cYEgJaBM8VdptbeptEPAqBjLftIjivIhwHApkL0dbSokLz8YAJAizeFAjjpUyN9tAGg8A23j+RPqqVx5wBAvj3TA0AUSzeR1SoBuwxQnz4MALy5ytZ8L7Umyq8CoGUXTwSAGwJAttbdACBwI2ddi+VlESrM9LdHgGAGQPoqAGxTQBgEQOLmALfxyn7YMHL8NQDkXQFQTgVA4QafuhbDxXQgnPtVAKA9Q/yhNUAamgKsawC26XaPPiqmzhN17i4g/OldgHkJ2wKAc4FsBIBJD6f5AZAKw2JZuv6SH6D1Yhj9AI1nOYwCwLac3dMTaBoGke80/z+ewGJdwTLnEJsAAIIl9JkCf+wsIB16FhDHzgLM0uMsYUia7bsAy6nmzgAw+cPRgbyjbMpR+vJpoNSH9zwNRJXnEQDAE2T9xLF7PED+7XiAgBhsjgeIg/EAvNm2OILoaLljALBnRJDTS7slIug2FhEU9owIwsXX2g0NehGMq3PHAsAQE0gFgGa9BehkiAYApB+KCSRYEpOabjm3LU/obgDQx9VScdlObQFaW5ZlnBgV3C0fdo0KJmp/W4CMB+gpRh+bjooS1ZsBsPFeQLDeCwi0svXTX6YYwB/T0L2ALn5g68kfiWFFk51wIOPvLgBgbvxoBc2LToe6m0HmeynlpJtBZPln9TAmUKJGMNuDIbsA4Ji7gUl5N5C9G8Z1lLjn3UC2+7UXPleteJzIEMSKSHOA7tUptrSsegUAdPdrI6eqCP/Io7eDnUpRRun9kPT4yjdXPTpikLamrGAqUjgyNIvsKF/QbgX1phv2xZQfgMqnkXkGCumTXnqi8kLc9uUly3C46K9r8+iLUUDxmwGALjN6U4aQ2P6JctOjXs4IuAoq1Q+ysuyb38Q3qTzoFMKd5nunPdpHuZ70b4W8CRT/QL9KEqTaZhNZdj5qoNLHeyEryifDEJkIpzYAfW3ikx6+UAxcPyFD7Evff9TlLr3rJZ+/U4+BjzqjorQTG16NbCbGkJxLz7cg3nmVVQAg82z5e0KTz+MJgJycECHGRzIUsoPzTdDl+VJkCXukY6GrV+c461zpqRkIOfa4lReGlt3+3WwkweBoM+YJzEPXYWGfMN+kxJOd8T7+WJbDJ1m0Ry3sqExCWx596t5ETwZPqymrSWhLsykyv5IpFI+Ug5lCN1znvg0hgEwkZXEB6zSPDsx7a0yDDuPv5Qo2dGJCCSb8PsnWfhg2TueH2/joW89u3nTWokZALD+YLTwck+t8JSOH57amuOpBqqZVWx/964K31W9/l5kH7H/T6hCbDwQUbGFgkj7s9l6Asf39zLNbXo2XVwGmKUD7YgT/OF1QlCacROA0UBSBf7Om/16R+N6JCCCQwmnZ2H5zqxTES/5obeceOyI6K6oaqVk0AaV/iFDh3afeQkkeg7p67mPPO+DiJ51um9MDWv1/ynqfuy1nOmkWtNCk0TUCiNZ/O0R1RJA6iiT9bbP0j4ZX2KRnbPtS4iHXSPfv1Pueq7OtIl6JkvkFJXLWQ3MUl0NbM05+R/qXZ/qz3jK4VEXqpMbUE3YqVtp66VM9z5DbFPXbm47I7n5XP1ucWqRgHvr6x6THpSvkvAHSC1oIB87+oOK8Pu1wf2sXoMqlELQaQNwe6tO+2/okuNmRnv6lV6l3Hh8O+Ujp80d4VLMLMUjzYDzB/O+6d3iwG3BL1aMS24Rx4nedbcqTQzle+vur5QMtD+eY/4+S5wHwZ4lx9lnXJNcg/x8CQMKAek1yBfL/JwCadcz2Ncl/T/6/BcCD7vEZ99CCe4DB/aGuOfBfDACTJJoAuDj5OQJcm/wEwLXJTwBcm/wEwLXJTwBcm/wEwLXJTwBcm/wEwLXJTwBcm/wEwLXJTwBcm/wEwLXJTwBcm8LoBdlJf5tcBYAZKnNFijMe5NrkfP/e8aT/ncrj7pJ0dW/S/0xuv/sskyZNmnT7Mv0DUd4Bq+opt9EAAAAASUVORK5CYII=" alt="Troopod"><span>Prepared for Gataca, December 2026</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#cells').innerHTML=Array.from({length:32},(_,k)=>`<i class="${k>15?'n':''}" style="--k:${k-16}"></i>`).join('');
+
+/* checkout screens */
+const B='<img src="assets/berberine.jpg" alt="">',V='<img src="assets/vitamin-c.png" alt="">';
+const hd=p=>`<div class="hd"><b>GATACA</b><span>${p}</span></div>`;
+const item=(q,p,x='')=>`<div class="c pr">${B}<div><b>BioSolve Berberine</b><br>${q}</div><b>${p}</b></div>${x}`;
+const row=(a,b)=>`<div class="r"><span>${a}</span><span>${b}</span></div>`;
+const pay=(l,p,c='')=>`<div class="btn r ${c}" style="padding:14px;text-align:left"><span>${l}</span><span>${p}</span></div>`;
+const sk=(w)=>`<div class="sk" style="width:${w}"></div>`;
+const cp=(code,save,c='',b='Apply')=>`<div class="c r ${c}"><span><b>Save ₹${save}</b><br><small>${code}</small></span><span class="btn o">${b}</span></div>`;
+const add=(c='',w='')=>`<div class="c pr ${c}">${V}<div><b>Liposomal Vitamin C</b><br><small>${w||'₹599'}</small></div><span class="btn o">Add</span></div>`;
+const bars=[
+ {i:'lock-simple',t:'Bottle count is locked',p:'Checkout shows "Qty: 1" as plain text. To buy a second bottle, shoppers must go back to the cart.',f:'Add plus and minus buttons beside the product.',
+  a:hd('₹1,009')+`<div class="bd"><div class="lab">Your order</div>${item('<small class="bad" style="border-radius:4px;padding:1px 5px">Qty: 1</small>','₹899')}<div class="c">${row('Subtotal','₹899')}${row('Shipping','₹110')}${row('<b>To pay</b>','<b>₹1,009</b>')}</div></div>`,
+  b:hd('₹1,798')+`<div class="bd"><div class="lab">Your order</div>${item('<div class="qty ok" style="display:inline-flex;margin-top:6px"><span>−</span><span>2</span><span>+</span></div>','₹1,798')}<div class="c">${row('Subtotal','₹1,798')}${row('Shipping','Free')}${row('<b>To pay</b>','<b>₹1,798</b>')}</div></div>`},
+ {i:'trend-up',t:'The price jumps by ₹110',p:'New shoppers see ₹899 until they log in. Then it becomes ₹1,009. This affects orders below ₹1,500, except Iron, which ships free.',f:'Show the shipping fee in the cart, before checkout opens.',
+  a:hd('₹899')+`<div class="bd"><div class="c"><small>Before login</small><div class="big">₹899</div></div><div class="c"><small>Mobile number</small><div style="margin-top:6px">+91</div></div><div class="c bad"><small>After login</small><div class="big">₹1,009</div><div class="r" style="margin-top:6px"><span>Standard shipping</span><b>+ ₹110</b></div></div></div>`,
+  b:hd('₹1,009')+`<div class="bd"><div class="lab">In the cart</div>${item('<small>Qty: 1</small>','₹899')}<div class="c ok">${row('Shipping','₹110')}${row('<b>Total</b>','<b>₹1,009</b>')}</div><div class="c"><b>Add ₹601 for free shipping</b><div class="meter"><em style="width:60%"></em></div></div><div class="btn">Checkout ₹1,009</div></div>`},
+ {i:'ticket',t:'The smaller coupon is shown first',p:'On a ₹2,997 order, checkout suggests ₹299.70 off. A ₹449.55 coupon is hidden behind "View all coupons".',f:'Always show the best coupon first.',
+  a:hd('₹2,997')+`<div class="bd"><div class="lab">Offers</div>${cp('GATACA10','299.70','bad')}<div class="lab">Hidden behind "View all coupons"</div><div class="fade">${cp('GET15','449.55')}</div></div>`,
+  b:hd('₹2,997')+`<div class="bd"><div class="lab">Best offer for this order</div>${cp('GET15','449.55','ok')}<div class="c"><small>View all coupons</small></div></div>`},
+ {i:'prohibit',t:'"Add ₹1,601 more" leads nowhere',p:'The coupon list tells shoppers to add more items. It gives no button to do it.',f:'Put a one-tap add button right next to the message.',
+  a:hd('₹1,009')+`<div class="bd"><div class="lab">Coupons</div><div class="c bad"><div style="color:#B3341F;font-weight:500;margin-bottom:10px">Add item worth ₹1,601 more to avail</div><div class="r fade"><span><b>GET15</b><br><small>15% off above ₹2,500</small></span><span class="btn o">Apply</span></div></div></div>`,
+  b:hd('₹1,009')+`<div class="bd"><div class="lab">Coupons</div><div class="c"><b>₹1,601 away from 15% off</b><div class="meter"><em style="width:36%"></em></div></div><div class="c pr ok">${B}<div><b>Add 2 more bottles</b><br><small>Unlocks 15% off</small></div><span class="btn o">Add</span></div></div>`},
+ {i:'puzzle-piece',t:'Add-ons come with no reason',p:'A few products can be added. But there is no heading, no reason to buy, and one card at a time.',f:'Suggest products that suit the cart, and say why.',
+  a:hd('₹1,009')+`<div class="bd"><div class="c">${sk('60%')}<div style="height:8px"></div>${sk('40%')}</div><div class="bad" style="border-radius:14px">${add()}</div><div class="c">${sk('50%')}<div style="height:8px"></div>${sk('80%')}</div></div>`,
+  b:hd('₹1,009')+`<div class="bd"><div class="lab" style="color:#141416;font-weight:600;font-size:16px">Goes well with Berberine</div><div class="ok" style="border-radius:14px">${add('','Reason to pair, ₹599')}</div><div class="c pr">${B}<div><b>One more bottle</b><br><small>Free shipping unlocked</small></div><span class="btn o">Add</span></div></div>`},
+ {i:'credit-card',t:'Payment sits at the very end',p:'Address, shipping, coupons and add-ons come first. The ₹75 cash on delivery fee is a tiny label.',f:'Move payment up and show the saving for paying online.',
+  a:hd('₹1,009')+`<div class="bd"><div class="c"><small>Address</small></div><div class="c"><small>Shipping</small></div><div class="c"><small>Coupons</small></div><div class="c"><small>Add-ons</small></div><div class="bad" style="border-radius:12px;display:grid;gap:8px">${pay('UPI','₹1,009')}${pay('Cards','₹1,009')}${pay('Cash on delivery','₹1,084')}</div></div>`,
+  b:hd('₹1,009')+`<div class="bd"><div class="lab">Choose how to pay</div><div class="ok" style="border-radius:12px">${pay('UPI<br><small style="color:#9BE3BF">Save ₹75 over cash</small>','₹1,009')}</div>${pay('Cards','₹1,009')}<div class="c r" style="padding:14px"><span><b>Cash on delivery</b><br><small>Includes ₹75 fee</small></span><b>₹1,084</b></div></div>`},
+ {i:'question',t:'No delivery date, no reassurance',p:'Checkout never says when the order arrives. It does not mention 30-day returns or third-party testing.',f:'Show the date and the two promises above payment.',
+  a:hd('₹1,009')+`<div class="bd"><div class="c bad"><b>Standard Shipping</b><br><small>₹110</small></div>${pay('UPI','₹1,009')}${pay('Cards','₹1,009')}${pay('Cash on delivery','₹1,084')}</div>`,
+  b:hd('₹1,009')+`<div class="bd"><div class="c ok"><b>Delivery date shown here</b><br><small>Based on the pincode</small></div><div class="c">${row('30-day returns','<i class="ph-fill ph-check-circle" style="color:#22A06B;font-size:20px"></i>')}${row('Third-party tested','<i class="ph-fill ph-check-circle" style="color:#22A06B;font-size:20px"></i>')}</div>${pay('UPI','₹1,009')}${pay('Cards','₹1,009')}</div>`}
+];
+let cur=0,mode=0;
+$('#list').innerHTML=bars.map((b,k)=>`<button data-k="${k}"><i class="ph ph-${b.i}"></i>${b.t}</button>`).join('');
+function draw(){const b=bars[cur];$('#scr').innerHTML=mode?b.b:b.a;$('#bt').textContent=b.t;$('#bp').textContent=b.p;$('#bf').textContent=b.f;
+ $$('#list button').forEach((e,k)=>{e.classList.toggle('on',k===cur);e.setAttribute('aria-pressed',k===cur)});
+ $$('.toggle button').forEach(e=>{const o=+e.dataset.m===mode;e.classList.toggle('on',o);e.setAttribute('aria-pressed',o)})}
+$$('#list button').forEach(e=>e.onclick=()=>{cur=+e.dataset.k;mode=0;draw();if(innerWidth<1100)$('.stage').scrollIntoView({block:'start'})});
+$$('.toggle button').forEach(e=>e.onclick=()=>{mode=+e.dataset.m;draw()});
+draw();
+
+/* new PDP */
+const parts=[
+ {n:'Product photos',i:'images',q:'Do shoppers look past the first photo?',l:['How many photos they open','Where they stop']},
+ {n:'Pack selector',i:'package',q:'Do more people pick 2 or 3 packs?',l:['Which pack gets tapped','Average order value']},
+ {n:'Benefit icons',i:'heartbeat',q:'Do benefits help people decide faster?',l:['Who scrolls past them','Add to cart after seeing them']},
+ {n:'Frequently bought together',i:'puzzle-piece',q:'Do people add the bundle, or ignore it?',l:['Bundle adds','Items per order']},
+ {n:'Video reels',i:'play-circle',q:'Do reels sell, or distract?',l:['Plays and watch time','Orders after a play']},
+ {n:'Comparison table',i:'columns',q:'Does it answer "why Gataca"?',l:['How many reach it','What they tap next']},
+ {n:'Sticky add to cart',i:'shopping-cart-simple',q:'Does it lift add to cart on phones?',l:['Taps on the bar','Taps on the main button']}
+];
+$('#pdp').innerHTML=parts.map((p,k)=>`<button data-k="${k}" class="${k?'':'im'}">${k?`<i class="ph ph-${p.i}"></i>`:B}${p.n}</button>`).join('');
+function part(k){$('#q').textContent=parts[k].q;$('#ql').innerHTML=parts[k].l.map(x=>`<li><i class="ph ph-crosshair"></i>${x}</li>`).join('');$$('#pdp button').forEach((e,j)=>{e.classList.toggle('on',j===k);e.setAttribute('aria-pressed',j===k)})}
+$$('#pdp button').forEach(e=>e.onclick=()=>{part(+e.dataset.k);if(innerWidth<1100)$('.ask').scrollIntoView({block:'center'})});part(1);
+
+/* pages */
+$('#pick').onchange=()=>{const n=$$('#pick input:checked').length;$('#pc').textContent=n?`${n} page type${n>1?'s':''} picked. Each page needs:`:'Every page needs all five:'};
+
+/* planner: hours fill top to bottom */
+const L=[['Checkout and cart fixes','shopping-cart-simple',7],['Tracking the new website','crosshair',4],['Watching how shoppers behave','eye',3],['Testing new against old','flask',8],['Reports','chart-bar',3],['New pages','files',7]];
+$('#lanes').innerHTML=L.map(l=>`<div class="lane"><label><i class="ph ph-${l[1]}"></i>${l[0]}</label><span class="s"></span><div class="h">${'<i></i>'.repeat(l[2])}</div></div>`).join('');
+function hrs(h){let left=h;const miss=[];$('#hn').textContent=h;$('#rg').value=h;$('#rg').style.setProperty('--v',(h-16)/16*100+'%');
+ $$('.lane').forEach((e,k)=>{const n=L[k][2],g=Math.min(n,left);left-=g;e.querySelectorAll('.h i').forEach((c,j)=>c.classList.toggle('f',j<g));
+  e.classList.toggle('full',g===n);e.classList.toggle('none',!g);e.querySelector('.s').textContent=g===n?`${n} hours, covered`:g?`${g} of ${n} hours`:`${n} hours, waits`;if(g<n)miss.push(L[k][0].toLowerCase())});
+ $('#hp').textContent=!miss.length?'Everything fits in the same month.':'Still short: '+(miss.length>1?miss.slice(0,-1).join(', ')+' and '+miss.at(-1):miss[0])+'.'}
+$('#rg').oninput=e=>hrs(+e.target.value);$$('.ends button').forEach(b=>b.onclick=()=>hrs(+b.dataset.h));hrs(16);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+$$('.obs').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
