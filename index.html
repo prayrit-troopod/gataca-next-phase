@@ -213,6 +213,7 @@ footer img{height:20px}
   .hours{padding:36px}
   .bar-grid{grid-template-columns:minmax(330px,.62fr) 1.38fr}
   .stage{padding:40px 56px;gap:64px}
+  .list{align-content:stretch}
   .loss{grid-template-columns:.85fr 1.15fr;gap:90px;align-items:center}
   .site{grid-template-columns:repeat(3,1fr)}
   .site div{padding:30px}
@@ -253,7 +254,7 @@ footer img{height:20px}
 
 <section id="checkout"><div class="wrap">
   <span class="eyebrow">GoKwik checkout</span>
-  <h2>7 things slow shoppers down at checkout.</h2>
+  <h2>5 things slow shoppers down at checkout.</h2>
   <p class="sub">Checked on your live store on 22 December. Tap any one.</p>
   <div class="bar-grid">
     <div class="list" id="list"></div>
@@ -364,7 +365,6 @@ const item=(q,p,x='')=>`<div class="c pr">${B}<div><b>BioSolve Berberine</b><br>
 const row=(a,b)=>`<div class="r"><span>${a}</span><span>${b}</span></div>`;
 const pay=(l,p,c='')=>`<div class="btn r ${c}" style="padding:14px;text-align:left"><span>${l}</span><span>${p}</span></div>`;
 const sk=(w)=>`<div class="sk" style="width:${w}"></div>`;
-const cp=(code,save,c='',b='Apply')=>`<div class="c r ${c}"><span><b>Save ₹${save}</b><br><small>${code}</small></span><span class="btn o">${b}</span></div>`;
 const add=(c='',w='')=>`<div class="c pr ${c}">${V}<div><b>Liposomal Vitamin C</b><br><small>${w||'₹599'}</small></div><span class="btn o">Add</span></div>`;
 const bars=[
  {i:'lock-simple',t:'Bottle count is locked',p:'Checkout shows "Qty: 1" as plain text. To buy a second bottle, shoppers must go back to the cart.',f:'Add plus and minus buttons beside the product.',
@@ -373,12 +373,6 @@ const bars=[
  {i:'trend-up',t:'The price jumps by ₹110',p:'New shoppers see ₹899 until they log in. Then it becomes ₹1,009. This affects orders below ₹1,500, except Iron, which ships free.',f:'Show the shipping fee in the cart, before checkout opens.',
   a:hd('₹899')+`<div class="bd"><div class="c"><small>Before login</small><div class="big">₹899</div></div><div class="c"><small>Mobile number</small><div style="margin-top:6px">+91</div></div><div class="c bad"><small>After login</small><div class="big">₹1,009</div><div class="r" style="margin-top:6px"><span>Standard shipping</span><b>+ ₹110</b></div></div></div>`,
   b:hd('₹1,009')+`<div class="bd"><div class="lab">In the cart</div>${item('<small>Qty: 1</small>','₹899')}<div class="c ok">${row('Shipping','₹110')}${row('<b>Total</b>','<b>₹1,009</b>')}</div><div class="c"><b>Add ₹601 for free shipping</b><div class="meter"><em style="width:60%"></em></div></div><div class="btn">Checkout ₹1,009</div></div>`},
- {i:'ticket',t:'The smaller coupon is shown first',p:'On a ₹2,997 order, checkout suggests ₹299.70 off. A ₹449.55 coupon is hidden behind "View all coupons".',f:'Always show the best coupon first.',
-  a:hd('₹2,997')+`<div class="bd"><div class="lab">Offers</div>${cp('GATACA10','299.70','bad')}<div class="lab">Hidden behind "View all coupons"</div><div class="fade">${cp('GET15','449.55')}</div></div>`,
-  b:hd('₹2,997')+`<div class="bd"><div class="lab">Best offer for this order</div>${cp('GET15','449.55','ok')}<div class="c"><small>View all coupons</small></div></div>`},
- {i:'prohibit',t:'"Add ₹1,601 more" leads nowhere',p:'The coupon list tells shoppers to add more items. It gives no button to do it.',f:'Put a one-tap add button right next to the message.',
-  a:hd('₹1,009')+`<div class="bd"><div class="lab">Coupons</div><div class="c bad"><div style="color:#B3341F;font-weight:500;margin-bottom:10px">Add item worth ₹1,601 more to avail</div><div class="r fade"><span><b>GET15</b><br><small>15% off above ₹2,500</small></span><span class="btn o">Apply</span></div></div></div>`,
-  b:hd('₹1,009')+`<div class="bd"><div class="lab">Coupons</div><div class="c"><b>₹1,601 away from 15% off</b><div class="meter"><em style="width:36%"></em></div></div><div class="c pr ok">${B}<div><b>Add 2 more bottles</b><br><small>Unlocks 15% off</small></div><span class="btn o">Add</span></div></div>`},
  {i:'puzzle-piece',t:'Add-ons come with no reason',p:'A few products can be added. But there is no heading, no reason to buy, and one card at a time.',f:'Suggest products that suit the cart, and say why.',
   a:hd('₹1,009')+`<div class="bd"><div class="c">${sk('60%')}<div style="height:8px"></div>${sk('40%')}</div><div class="bad" style="border-radius:14px">${add()}</div><div class="c">${sk('50%')}<div style="height:8px"></div>${sk('80%')}</div></div>`,
   b:hd('₹1,009')+`<div class="bd"><div class="lab" style="color:#141416;font-weight:600;font-size:16px">Goes well with Berberine</div><div class="ok" style="border-radius:14px">${add('','Reason to pair, ₹599')}</div><div class="c pr">${B}<div><b>One more bottle</b><br><small>Free shipping unlocked</small></div><span class="btn o">Add</span></div></div>`},
